@@ -1,7 +1,6 @@
 import app from 'flarum/forum/app';
 import { HeroCfg, HERO_DEFAULTS, forumStats, fmtCount } from '../common/heroView';
 
-
 /**
  * Work out which hero to show on the current discussion-list page, and merge the
  * three layers that produce it (highest priority first):

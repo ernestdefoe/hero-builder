@@ -5,7 +5,6 @@ import { heroView, HeroCfg, HERO_DEFAULTS, forumStats } from '../../common/heroV
 import cleanSubtitle from '../cleanSubtitle';
 import cleanShadow from '../cleanShadow';
 
-
 type Ctx = { key: string; label: string; tag?: any };
 type Stat = { value?: string; icon?: string; label?: string };
 type Entry = {
@@ -177,11 +176,11 @@ export default class HeroStudio extends Component<{ valueStream: (v?: string) =>
       this.loadingTags
         ? m('span.HeroStudio-loading', this.t('loading_tags'))
         : this.contexts().map((c) =>
-            m(
-              'button.HeroStudio-tab',
-              { className: c.key === this.ctx ? 'active' : '', type: 'button', onclick: () => (this.ctx = c.key) },
-              [c.tag ? m('i.icon.fas.fa-tag') : m('i.icon.fas.fa-house'), ' ', c.label]
-            )
+            m('button.HeroStudio-tab', { className: c.key === this.ctx ? 'active' : '', type: 'button', onclick: () => (this.ctx = c.key) }, [
+              c.tag ? m('i.icon.fas.fa-tag') : m('i.icon.fas.fa-house'),
+              ' ',
+              c.label,
+            ])
           )
     );
   }
@@ -196,7 +195,10 @@ export default class HeroStudio extends Component<{ valueStream: (v?: string) =>
       this.toggle('iconBg', t('icon_bg'), e.iconBg !== false),
       m('div.HeroStudio-row', [this.color('c1', t('c1'), e.c1, preview.c1), this.color('c2', t('c2'), e.c2, preview.c2)]),
       this.text('image', t('image'), e.image, '', t('image_help')),
-      m('div.HeroStudio-row', [this.num('height', t('height'), e.height, '150', t('height_help')), this.num('width', t('width'), e.width, t('width_ph'))]),
+      m('div.HeroStudio-row', [
+        this.num('height', t('height'), e.height, '150', t('height_help')),
+        this.num('width', t('width'), e.width, t('width_ph')),
+      ]),
       this.toggle('sharpCorners', t('sharp_corners'), e.sharpCorners === true),
       m('div.HeroStudio-row', [
         this.num('borderWidth', t('border_width'), e.borderWidth, '1', t('border_width_help')),

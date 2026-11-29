@@ -1,4 +1,3 @@
-
 /** A fully-resolved hero config — everything needed to render one banner. */
 export interface HeroCfg {
   title: string;

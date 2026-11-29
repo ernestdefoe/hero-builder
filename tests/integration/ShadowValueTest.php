@@ -19,7 +19,7 @@ class ShadowValueTest extends TestCase
             'css variable' => ['0 8px 24px var(--shadow-color)', '0 8px 24px var(--shadow-color)'],
             'named color' => ['1px 1px 2px black', '1px 1px 2px black'],
             'hsl' => ['0 1em 2em hsla(270, 80%, 50%, .4)', '0 1em 2em hsla(270, 80%, 50%, .4)'],
-            'several layers, extra spaces' => ["0 1px 2px red ,  0 4px   8px blue", '0 1px 2px red, 0 4px 8px blue'],
+            'several layers, extra spaces' => ['0 1px 2px red ,  0 4px   8px blue', '0 1px 2px red, 0 4px 8px blue'],
             'none' => ['None', 'none'],
             'uppercase units' => ['0 4PX 8Px', '0 4px 8px'],
         ];

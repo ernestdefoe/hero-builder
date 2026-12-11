@@ -91,7 +91,7 @@ function baseLayer(tag: any | null): { base: Partial<HeroCfg>; stats: HeroCfg['s
 /** The tag whose page we're on, or null on the main index (or if tags is off). */
 function currentTag(): any | null {
   const param = m.route.param('tags');
-  if (!param || !(app.store as any)?.all) return null;
+  if (!param || !('flarum-tags' in ((globalThis as any).flarum?.extensions || {}))) return null;
   const slug = String(param).split('/').pop();
   return app.store.all('tags').find((t: any) => t.slug && t.slug() === slug) || null;
 }

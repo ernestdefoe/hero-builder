@@ -60,8 +60,8 @@ export default class HeroStudio extends Component<{ valueStream: (v?: string) =>
       this.map = {};
     }
 
-    // Load tags (if flarum/tags is installed) so each can have its own hero.
-    if ((app.store as any)?.find) {
+    // Load tags (if flarum/tags is enabled) so each can have its own hero.
+    if ('flarum-tags' in ((globalThis as any).flarum?.extensions || {})) {
       app.store
         .find('tags')
         .then((tags: any) => {
